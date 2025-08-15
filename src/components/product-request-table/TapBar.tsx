@@ -1,16 +1,16 @@
-import React, {  useState } from 'react';
+/* eslint-disable @typescript-eslint/no-unused-vars */
+
+import React, { useState } from 'react';
 import { union } from '@/assets';
 import { DownloadOutlined } from '@ant-design/icons';
 import { Button, Col, Row, Space, Typography } from 'antd';
 import Image from 'next/image';
-
-import { BsFillChatSquareQuoteFill, BsSend } from 'react-icons/bs';
+import { BsSend } from 'react-icons/bs';
 import { MdAddCircleOutline } from 'react-icons/md';
 import RFQModal from './RFQ-Modal';
 import { ProductRow } from '@/types';
 const { Title, Text } = Typography;
-
-import { FaRegTrashAlt } from 'react-icons/fa';
+import { FaRegSave, FaRegTrashAlt } from 'react-icons/fa';
 import Link from 'next/link';
 import { toast } from 'sonner';
 
@@ -19,90 +19,74 @@ type TopBarProps = {
   setDataSource: React.Dispatch<React.SetStateAction<ProductRow[]>>;
 };
 
-const TopBar: React.FC<TopBarProps> = ({ dataSource, setDataSource,  }) => {
+const TopBar: React.FC<TopBarProps> = ({ dataSource:_dataSource, setDataSource }) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
  
-const handleAddToCart = () => {
-  const storedCount = localStorage.getItem("clickCount");
-  const currentCount = storedCount ? parseInt(storedCount, 10) : 0;
-  const newCount = currentCount + 1;
+  const handleAddToCart = () => {
+    const storedCount = localStorage.getItem("clickCount");
+    const currentCount = storedCount ? parseInt(storedCount, 10) : 0;
+    const newCount = currentCount + 1;
 
-  localStorage.setItem("clickCount", newCount.toString());
-toast.success("Product added to cart successfully!");
-  // Custom event fire koro jate onno component jana jai count update holo
-  window.dispatchEvent(new Event("cartUpdated"));
-};
+    localStorage.setItem("clickCount", newCount.toString());
+    toast.success("Product added to cart successfully!");
+    window.dispatchEvent(new Event("cartUpdated"));
+  };
 
-
-
-
-console.log(dataSource);
   return (
     <div>
-      <div
-        style={{
-
-
-          
-          padding: '10px 16px',
-
-        }}
-      >
+      <div style={{ padding: '10px 16px' }}>
         <Title
-  level={4}
-  style={{
-    margin: 0,
-    color: '#00698C',
-    background: "#D4E0F6",
-    marginBottom: '12px',
-    padding: '12px 24px',
-    borderRadius: '8px',
-    fontSize: 'clamp(14px, 2vw, 18px)', // responsive size
-  }}
-  className="font-roboto p-3 rounded-xl"
->
-  Total: 1,282 EUR | Pricing Excludes Shipping Cost: 2,200 EUR | Order Total: 3,482 EUR (Exc. Vat)
-</Title>
-
+          level={4}
+          style={{
+            margin: 0,
+            color: '#00698C',
+            background: "#D4E0F6",
+            marginBottom: '12px',
+            padding: '12px 24px',
+            borderRadius: '8px',
+            fontSize: 'clamp(14px, 2vw, 18px)',
+          }}
+          className="font-roboto p-3 rounded-xl"
+        >
+          Total: 1,282 EUR | Pricing Excludes Shipping Cost: 2,200 EUR | Order Total: 3,482 EUR (Exc. Vat)
+        </Title>
 
         <p
           className="flex gap-2 items-center font-roboto text-base border border-black"
-          style={{ padding: '12px 24px', borderRadius: '8px', marginBottom: 16,color:"#222934" }}
+          style={{ padding: '12px 24px', borderRadius: '8px', marginBottom: 16, color:"#222934" }}
         >
           <Image src={union} alt="union" width={50} height={50} className="w-4" />
           Pricing excludes shipping. Delivery options and costs will be provided upon order confirmation
         </p>
 
-        <div >
+        <div>
           <Row gutter={[8, 8]} justify="space-between" align="bottom" wrap>
             <Col xs={24} sm={24} md={16}>
               <Row gutter={[16, 8]} wrap>
-                <div
-                  style={{
-                    display: 'flex',
-                    gap: '8px',
-                    justifyContent: 'flex-justify',
-                    flexWrap: 'wrap',
-                    
-                  }}
-                >
+                <div style={{ display: 'flex', gap: '8px', justifyContent: 'flex-justify', flexWrap: 'wrap' }}>
                   <Col>
                     <Space direction="vertical" size={4}>
                       <Text style={{ color: '#222934', fontSize: 16 }} strong className="font-roboto">
                         Download Quotation
                       </Text>
-                      {/* Buttons in a horizontal row */}
                       <Space size={8}>
-                        <Button size="small" icon={<DownloadOutlined />} className="font-roboto font-medium bg-[#222934] text-white text-[16px] py-4">
+                        <Button 
+                          size="small" 
+                          icon={<DownloadOutlined />} 
+                          className="font-roboto  bg-[#222934] text-white py-4 h-10"
+                        >
                           .XLS
                         </Button>
-                        <Button size="small" icon={<DownloadOutlined />} className="font-roboto font-medium  text-black text-[16px] py-4">
+                        <Button 
+                          size="small" 
+                          icon={<DownloadOutlined />} 
+                          className="font-roboto  text-black  py-4 h-10"
+                        >
                           .PDF
                         </Button>
                       </Space>
                     </Space>
                   </Col>
-
 
                   <Col>
                     <Space direction="vertical" size={4}>
@@ -111,31 +95,31 @@ console.log(dataSource);
                       </Text>
                       <Button.Group size="small">
                         <Button
-                          className="font-roboto font-medium bg-[#222934] text-white text-[16px] py-4"
+                          className="font-roboto  bg-[#222934] text-white  py-4 h-10"
                           style={{
                             background: '#222934',
                             borderColor: '#00698C',
-                            fontSize: '12px',
                             color: '#fff',
                           }}
                           type="primary"
                         >
                           GBP
                         </Button>
-                        <Button className="font-roboto font-medium  text-black text-[16px] py-4">EUR</Button>
-                        <Button className="font-roboto font-medium  text-black text-[16px] py-4">USD</Button>
+                        <Button className="font-roboto  text-black  py-4 h-10">
+                          EUR
+                        </Button>
+                        <Button className="font-roboto  text-black  py-4 h-10">
+                          USD
+                        </Button>
                       </Button.Group>
                     </Space>
                   </Col>
 
                   <Col>
-                
-                    <div className="grid grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5 lg:gap-[20px] mt-6">
-                      
-                     <div>
-                       <Button
+                    <div className="flex ml-0 md:ml-0 lg:ml-0 2xl:ml-28  gap-4 mt-6">
+                      <Button
                         onClick={() => setIsModalOpen(true)}
-                        className="lg:!text-[16px] lg:w-[168px] font-roboto p-2 px-4 h-[41px] !hover:bg-[#e3e6eb]"
+                        className="font-roboto p-2 px-4 h-10 w-[150px]"
                         type="primary"
                         icon={<BsSend />}
                         style={{
@@ -147,11 +131,9 @@ console.log(dataSource);
                         Request Quote
                       </Button>
 
-                      <RFQModal isModalOpen={isModalOpen} setIsModalOpen={setIsModalOpen} />
-                     </div>
-
-                      <Button   onClick={handleAddToCart}
-                        className="!text-[17px] font-roboto p-2 px-4 h-[41px]"
+                      <Button
+                        onClick={handleAddToCart}
+                        className="font-roboto p-2 px-4 h-10 w-[150px]"
                         type="primary"
                         icon={<MdAddCircleOutline />}
                         style={{
@@ -162,21 +144,23 @@ console.log(dataSource);
                       >
                         Add to Cart
                       </Button>
-                     <Link href="/saveOrder">
-                      <Button
-                        className="!text-[17px] font-roboto p-2 px-4 h-[41px] border border-black mr-10"
-                        type="primary"
-                        icon={<BsFillChatSquareQuoteFill />}
-                        style={{
-                          background: '#ffff',
-                          fontWeight: '500',
-                          color: '#222934',
-                        }}
-                      >
-                       Save Quote
-                      </Button>
-                     </Link>
+
+                      <Link href="/saveOrder">
+                        <Button
+                          className="font-roboto p-2 px-4 h-10 w-[150px] border border-black"
+                          type="primary"
+                          icon={<FaRegSave />}
+                          style={{
+                            background: '#ffff',
+                            fontWeight: '500',
+                            color: '#222934',
+                          }}
+                        >
+                          Save Quote
+                        </Button>
+                      </Link>
                     </div>
+                    <RFQModal isModalOpen={isModalOpen} setIsModalOpen={setIsModalOpen} />
                   </Col>
                 </div>
               </Row>
@@ -187,24 +171,15 @@ console.log(dataSource);
               sm={24}
               md={8}
               style={{
-                display: 'flex',
+                display: 'flex ',
                 justifyContent: 'flex-end',
-                gap: '16px',
                 alignItems: 'center',
-                flexWrap: 'wrap',
               }}
             >
-              
-            <div>
-
-           
-              <div className='flex gap-4 -mt-11 lg:mt-14'>
-                  
-              {/* 2nd  */}
-               <Button
+              <Button
                 danger
                 type="text"
-                className="font-roboto font-medium  "
+                className="font-roboto font-medium h-10 w-[150px]"
                 onClick={() => {
                   setDataSource((prev) =>
                     prev.map((row) => ({
@@ -224,7 +199,6 @@ console.log(dataSource);
                 }}
                 style={{
                   padding: '4px 8px',
-                  height: 'auto',
                   border: '1px solid red',
                   fontFamily: 'Roboto',
                   fontSize: '16px',
@@ -233,12 +207,8 @@ console.log(dataSource);
                 }}
               >
                 Clear All Rows
-                <span className='!text-[15px]'> <FaRegTrashAlt className='text-[#DB4734] text-[17px]' /></span>
+                <FaRegTrashAlt className='text-[#DB4734] text-[17px] ml-2' />
               </Button>
-              </div>
-            </div>
-
-             
             </Col>
           </Row>
         </div>

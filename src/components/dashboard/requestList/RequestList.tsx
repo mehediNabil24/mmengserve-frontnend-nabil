@@ -105,11 +105,17 @@ const columns: ColumnsType<ReferenceItem> = [
     dataIndex: "email",
     key: "email",
   },
-  {
-    title: "Date",
-    dataIndex: "date",
-    key: "date",
+{
+  title: "Date",
+  dataIndex: "date",
+  key: "date",
+  render: (date?: string) => {
+    if (!date) return "-";
+    const [year, month, day] = date.split("-");
+    return `${day}-${month}-${year}`;
   },
+},
+
   {
     title: "Customer Name",
     dataIndex: "customerName",
@@ -120,11 +126,11 @@ const columns: ColumnsType<ReferenceItem> = [
     dataIndex: "currency",
     key: "currency",
   },
-  {
-    title: "Action",
-    dataIndex: "action",
-    key: "action",
-  },
+  // {
+  //   title: "Action",
+  //   dataIndex: "action",
+  //   key: "action",
+  // },
 ];
 
 const RequestList: React.FC = () => {

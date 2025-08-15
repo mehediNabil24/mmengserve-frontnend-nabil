@@ -11,9 +11,11 @@ interface TablePageProps {
 
 const TablePage: React.FC<TablePageProps> = ({ columns, dataSource }) => {
     return (
-        <div style={{ overflowX: "auto" }} className='!max-w-[85vw]'>
+        <div style={{ overflowX: "auto" }} >
             <Table
                 className="custom-table"
+                 
+
                 columns={columns}
                 dataSource={dataSource}
                 pagination={false}

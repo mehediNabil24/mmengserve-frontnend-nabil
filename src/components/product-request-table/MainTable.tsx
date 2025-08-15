@@ -22,6 +22,7 @@ import { FaRegTrashAlt } from "react-icons/fa";
 import TablePage from "./Table";
 
 
+
 const productList = [
   {
     name: "Product-Name/Part",
@@ -196,35 +197,47 @@ const handleDataDelete = (key: string) => {
   const columns: TableColumnsType<ProductRow> = [
     { title: "#", dataIndex: "id", width: 50, align: "center" },
     {
-      title: "Brand",
-      dataIndex: "brand",
-      width: 150,
-      align: "center",
-     
-      render: (text: string, record: ProductRow) => {
-        if (record.isProductValid === false) {
-          return (
-            <Select
-              size="small"
-              style={{ width: "100%",fontFamily: "Roboto" }}
-              placeholder="Select brand"
-              value={text || undefined}
-              onChange={(value) => updateRow(record.key, "brand", value)}
-              options={allBrands.map((brand) => ({ label: brand, value: brand }))}
-              allowClear
-            />
-          );
-        }
-        return <Typography.Text >{text || ""}</Typography.Text>;
-      },
-    },
+  title: "Brand",
+  dataIndex: "brand",
+  width: 150,
+  align: "center",
+  render: (text: string, record: ProductRow) => {
+    if (record.isProductValid === false) {
+      return (
+        <Select
+          size="small"
+          className="brand-select"
+          style={{ 
+            width: "100%",
+            fontFamily: "Roboto",
+            fontSize: "16px"
+          }}
+          placeholder="Select brand"
+          value={text || undefined}
+          onChange={(value) => updateRow(record.key, "brand", value)}
+          options={allBrands.map((brand) => ({ 
+            label: brand, 
+            value: brand,
+            style: { fontSize: "16px" } // Ensure options have same size
+          }))}
+          allowClear
+          dropdownStyle={{
+            fontFamily: "Roboto",
+            fontSize: "16px"
+          }}
+        />
+      );
+    }
+    return <Typography.Text style={{ fontSize: "16px", fontFamily: "Roboto" }}>{text || ""}</Typography.Text>;
+  },
+},
     {
-      title: "Part Number",
+      title: "Part Number/Product Name",
       dataIndex: "productName",
       width: 250,
       align: "center",
       render: (text: string, record: ProductRow) => (
-     <div style={{ position: "relative", fontSize: 16, fontFamily: "Roboto",cursor: "pointer" }}>
+     <div style={{ position: "relative",  fontFamily: "Roboto",cursor: "pointer" }}>
   <Input
     value={text}
     size="small"
@@ -281,7 +294,7 @@ const handleDataDelete = (key: string) => {
         padding: "6px",
       }}
     >
-      <Typography.Text strong style={{ fontSize: 13 }}>
+      <Typography.Text strong style={{  }}>
         Similar Products
       </Typography.Text>
       {record.similarProducts.map((p, idx) => (
@@ -293,7 +306,7 @@ const handleDataDelete = (key: string) => {
           }}
           style={{
             cursor: "pointer",
-            fontSize: 13,
+            // fontSize: 13,
             padding: "4px 2px",
             color: "#222",
             borderRadius: 2,
@@ -313,7 +326,7 @@ const handleDataDelete = (key: string) => {
 
 
     {
-      title: "Quantity",
+      title: "Qty",
       dataIndex: "quantity",
       width: 100,
       align: "center",
@@ -334,12 +347,12 @@ const handleDataDelete = (key: string) => {
         />
       ),
     },
-    { title: "Price", dataIndex: "price", width: 100, align: "center" ,},
-    { title: "ETA", dataIndex: "eta", width: 120, align: "center" },
-    { title: "Total", dataIndex: "total", width: 100, align: "center" },
-    { title: "HS Code", dataIndex: "hsCode", width: 120, align: "center" },
-    { title: "COO", dataIndex: "coo", width: 80, align: "center" },
-    { title: "Weight", dataIndex: "weight", width: 120, align: "center" },
+    { title: "Unit Price (excl. VAT)", dataIndex: "price", width: 100, align: "center" ,},
+    { title: "Lead Time", dataIndex: "eta", width: 120, align: "center" },
+    { title: "Lead Time", dataIndex: "total", width: 100, align: "center" },
+    { title: "Commodity Code", dataIndex: "hsCode", width: 120, align: "center" },
+    { title: "Country Of Origin", dataIndex: "coo", width: 80, align: "center" },
+    { title: "Unit Weight (kg)", dataIndex: "weight", width: 120, align: "center" },
     {
       title: "Action",
       key: "action",
@@ -358,6 +371,7 @@ const handleDataDelete = (key: string) => {
   ];
 
   return (
+  
     <div className="lg:max-w-[1500px] mx-auto mb-6 px-4">
       <div style={{ background: "#fff", paddingBottom: 24 }} className="mb-10 px-4">
       <TopBar dataSource={dataSource} setDataSource={setDataSource} />
@@ -367,6 +381,7 @@ const handleDataDelete = (key: string) => {
       <BottomSection dataSource={dataSource} setDataSource={setDataSource} />
     </div>
     </div>
+ 
 
   );
 }

@@ -24,6 +24,12 @@ const navItems: MenuItem[] = [
     <Link href="/dashboard/customer" className="text-[15px] font-roboto mt-4">Customers</Link>,
     "/dashboard/customer",
     <FaUsers />
+    
+  ),
+    getItem(
+    <Link href="/dashboard/request" className="text-[15px] font-roboto mb-4">Request Quotes</Link>,
+    "/dashboard/request",
+    <MailOutlined />
   ),
   getItem(
     <Link href="/dashboard/order" className="text-[15px] font-roboto mt-4">Orders</Link>,
@@ -36,7 +42,7 @@ const navItems: MenuItem[] = [
     <UserOutlined />
   ),
    getItem(
-    "Provider",
+    "Price Lists",
     "/dashboard/provider",
     <ProductFilled />,
     [
@@ -50,11 +56,7 @@ const navItems: MenuItem[] = [
       ),
     ]
   ),
-  getItem(
-    <Link href="/dashboard/request" className="text-[15px] font-roboto mb-4">Request Quotes</Link>,
-    "/dashboard/request",
-    <MailOutlined />
-  ),
+
   getItem(
     <Link href="/dashboard/setting" className="text-[15px] font-roboto mt-4">Setting</Link>,
     "/dashboard/setting",

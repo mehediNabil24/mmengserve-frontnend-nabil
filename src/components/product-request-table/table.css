@@ -1,32 +1,80 @@
-/* custom-table.css */
+/* Table header */
 .custom-table .ant-table-thead > tr > th {
   background-color: #222934 !important;
-  color: #ffff !important;
-  font-weight: 600;
+  color: #fff !important;
+  font-weight: normal !important; /* normal for header */
   text-align: center;
   font-family: "Roboto", sans-serif !important;
-  border-radius: none !important;
   font-size: 16px;
+  border-radius: 1px !important;
+  border: 0.5px solid rgb(173, 172, 172) !important;
 }
-.custom-table .ant-table-thead > tr > th,
+
+.ant-table-thead > tr > th {
+  background-color: #222934 !important;
+  color: #fff !important;
+  font-weight: normal !important; /* normal for header */
+  text-align: center;
+  font-family: "Roboto", sans-serif !important;
+  font-size: 16px;
+  border-radius: 1px !important;
+  border: 0.5px solid rgb(173, 172, 172) !important;
+}
+
+
+/* Table body rows */
 .custom-table .ant-table-tbody > tr > td {
   border: 0.5px solid rgb(173, 172, 172) !important;
   font-family: "Roboto", sans-serif !important;
-  font-size: 16px;
-}
-.custom-table .ant-table-thead > tr > th{
-  border-radius: 1px !important;
-}
-.custom-table .ant-table table {
-  border-collapse: collapse;
-  font-family: "Roboto", sans-serif !important;
-  font-size: 16px;
+  font-size: 16px !important; /* enforce same size */
+  font-weight: normal !important;
+  text-align: center;
 }
 
+/* Inputs and selects inside table cells */
+.custom-table .ant-table-tbody input,
+.custom-table .ant-table-tbody .ant-select-selection-item {
+  font-size: 16px !important;
+  font-family: "Roboto", sans-serif !important;
+  font-weight: normal;
+}
+
+/* Table wrapper */
 .custom-table-wrapper {
+  overflow-x: auto;
   overflow: hidden;
 }
 
-.custom-table-wrapper {
-  overflow-x: auto;
+/* Ensure Select inside table has same font size */
+.custom-table .ant-table-tbody .ant-select-selection-item,
+.custom-table .ant-table-tbody .ant-select-selector {
+  font-size: 16px !important;
+  font-family: "Roboto" !important;
 }
+
+/* Add this to your table.css */
+.custom-table .ant-table-tbody > tr > td,
+.custom-table .ant-table-tbody .ant-typography {
+  font-size: 16px !important;
+  font-family: "Roboto", sans-serif !important;
+}
+
+.custom-table .ant-select-dropdown {
+  font-size: 16px !important;
+  font-family: "Roboto", sans-serif !important;
+}
+
+/* Style for Select dropdown menu items */
+.custom-table .ant-select-item {
+  font-size: 16px !important;
+  font-family: "Roboto", sans-serif !important;
+  min-height: 32px !important;
+  line-height: 32px !important;
+}
+
+/* Style for the selected value in the Select */
+.custom-table .ant-select-selection-item {
+  font-size: 16px !important;
+  font-family: "Roboto", sans-serif !important;
+}
+

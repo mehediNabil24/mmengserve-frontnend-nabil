@@ -139,7 +139,7 @@ const AddSupplierModal: React.FC<AddSupplierModalProps> = ({ visible, onCancel, 
           </div>
 
           {/* Markup Margin */}
-          <div className="col-span-1">
+          {/* <div className="col-span-1">
             <label className="block text-sm font-medium text-gray-700 mb-2">Markup Margin (%)</label>
             <Controller
               name="markupMargin"
@@ -155,7 +155,7 @@ const AddSupplierModal: React.FC<AddSupplierModalProps> = ({ visible, onCancel, 
               )}
             />
             {errors.markupMargin && <p className="text-xs text-red-500 mt-1">{errors.markupMargin.message}</p>}
-          </div>
+          </div> */}
 
           {/* Currency */}
           <div className="col-span-1">

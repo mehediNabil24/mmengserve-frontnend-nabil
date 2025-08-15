@@ -1,7 +1,6 @@
 import React from "react";
 import jsPDF from "jspdf";
 import autoTable from "jspdf-autotable";
-import { Button } from "antd";
 import { DownloadOutlined } from "@ant-design/icons";
 
 const products = [
@@ -11,15 +10,17 @@ const products = [
 ];
 
 interface PdfDownloadButtonProps {
-  label?: string; // dynamic button text
+  label?: string;
+  pdfUrl?: string; // optional for external link
+  color?: string; // brand color (e.g., "#BA3437")
 }
 
 const PdfDownloadButton: React.FC<PdfDownloadButtonProps> = ({
   label = "Price List",
+  color = "#222934",
 }) => {
   const generatePDF = () => {
     const doc = new jsPDF();
-
     doc.text("Product List", 14, 20);
 
     const headers = [["ID", "Name", "Price", "Quantity", "Total"]];
@@ -41,19 +42,25 @@ const PdfDownloadButton: React.FC<PdfDownloadButtonProps> = ({
   };
 
   return (
-    <Button
+    <button
       onClick={generatePDF}
-      type="primary"
-      size="small"
-      icon={<DownloadOutlined />}
-      className="!bg-gray-900 !border-gray-900 !text-white text-xs rounded-md shadow-[#0000001A] font-roboto transition-all duration-300 ease-in-out whitespace-nowrap px-4 py-1"
+      className="flex items-center gap-2 text-xs font-medium px-4 py-1 rounded-full shadow-sm transition-all duration-300 ease-in-out"
       style={{
-        width: "auto",
-        minWidth: "fit-content",
+        backgroundColor: color,
+        color: "#fff",
+      }}
+      onMouseEnter={(e) => {
+        e.currentTarget.style.transform = "scale(1.05)";
+        e.currentTarget.style.backgroundColor = "#000"; // darken on hover
+      }}
+      onMouseLeave={(e) => {
+        e.currentTarget.style.transform = "scale(1)";
+        e.currentTarget.style.backgroundColor = color;
       }}
     >
+      <DownloadOutlined style={{ fontSize: 12 }} />
       {label}
-    </Button>
+    </button>
   );
 };
 

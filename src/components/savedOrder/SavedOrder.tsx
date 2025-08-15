@@ -180,7 +180,7 @@ export default function SavedOrder() {
         .custom-saved-order-table .ant-table-thead > tr > th {
           background-color: #222934 !important;
           color: white !important;
-          font-weight: 500 !important;
+          font-weight: 400 !important;
           font-size: 16px !important;
           padding: 16px 12px !important;
           border: none !important;
@@ -190,7 +190,7 @@ export default function SavedOrder() {
 
         .custom-saved-order-table .ant-table-tbody > tr > td {
           padding: 16px 12px !important;
-          font-size: 14px !important;
+          font-size: 16px !important;
           border-bottom: 1px solid #e2e8f0 !important;
           vertical-align: middle !important;
           background-color: white !important;
