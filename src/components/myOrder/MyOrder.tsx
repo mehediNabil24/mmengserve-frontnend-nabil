@@ -1,398 +1,202 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-"use client"
+"use client";
 
-import { useState } from "react"
-import { Table, Select, DatePicker, Button, Pagination, Tag, Tooltip } from "antd"
-import {
-  CalendarOutlined,
-  FilterOutlined,
-  FileTextOutlined,
-  MailOutlined,
-} from "@ant-design/icons"
-import type { ColumnsType } from "antd/es/table"
-import { useRouter } from "next/navigation"
-import PrintOrderButton from "./PrintOrderButton"
-import DownloadOrderButton from "./DownloadOrderButton"
+import { useState } from "react";
+import { Table, Select, Space, Input, Tooltip, Grid } from "antd";
+import {  FileTextOutlined, MailOutlined, SwapRightOutlined } from "@ant-design/icons";
+import type { ColumnsType } from "antd/es/table";
+import { useRouter } from "next/navigation";
+import DownloadOrderButton from "./DownloadOrderButton";
 
-const { Option } = Select
+
+const { Option } = Select;
+const { useBreakpoint } = Grid;
 
 export interface DataType {
-  key: string
-  number: number
-  id: string
-  status: string
-  date: string
-  poNumber: string
-  total: string
-  currency: string
-  location: string
+  key: string;
+  orderDate: string;
+  orderId: string;
+  poReference: string;
+  requestor: string;
+  status: string;
+  orderTotal: string;
+  currency: string;
+  location: string;
 }
 
 const data: DataType[] = [
-  {
-    key: "1",
-    number: 1,
-    id: "PC/RE/IJ915011/2506",
-    status: "New",
-    date: "24 April, 2025",
-    poNumber: "P18473",
-    total: "731.78",
-    currency: "EUR",
-    location: "UK",
-  },
-  {
-    key: "2",
-    number: 2,
-    id: "PC/RE/IJ915011/2506",
-    status: "Processing",
-    date: "25 April, 2025",
-    poNumber: "P18473",
-    total: "731.78",
-    currency: "EUR",
-    location: "USA",
-  },
-  {
-    key: "3",
-    number: 3,
-    id: "PC/RE/IJ915011/2506",
-    status: "New",
-    date: "26 April, 2025",
-    poNumber: "P18473",
-    total: "731.78",
-    currency: "EUR",
-    location: "USA",
-  },
-  {
-    key: "4",
-    number: 4,
-    id: "PC/RE/IJ915011/2506",
-    status: "New",
-    date: "27 April, 2025",
-    poNumber: "P18473",
-    total: "731.78",
-    currency: "EUR",
-    location: "UK",
-  },
-  {
-    key: "5",
-    number: 5,
-    id: "PC/RE/IJ915011/2506",
-    status: "Processing",
-    date: "24 April, 2025",
-    poNumber: "Purchase Order #P18420",
-    total: "731.78",
-    currency: "EUR",
-    location: "UK",
-  },
-  {
-    key: "6",
-    number: 6,
-    id: "PC/RE/IJ915011/2506",
-    status: "New",
-    date: "24 April, 2025",
-    poNumber: "P18473",
-    total: "731.78",
-    currency: "EUR",
-    location: "UK",
-  },
-  {
-    key: "7",
-    number: 7,
-    id: "PC/RE/IJ915011/2506",
-    status: "Processing",
-    date: "24 April, 2025",
-    poNumber: "P18473",
-    total: "731.78",
-    currency: "EUR",
-    location: "USA",
-  },
-  {
-    key: "8",
-    number: 8,
-    id: "PC/RE/IJ915011/2506",
-    status: "New",
-    date: "24 April, 2025",
-    poNumber: "P18473",
-    total: "731.78",
-    currency: "EUR",
-    location: "USA",
-  },
-  {
-    key: "9",
-    number: 9,
-    id: "PC/RE/IJ915011/2506",
-    status: "Completed",
-    date: "24 April, 2025",
-    poNumber: "P18473",
-    total: "731.78",
-    currency: "EUR",
-    location: "USA",
-  },
-  {
-    key: "10",
-    number: 10,
-    id: "PC/RE/IJ915011/2506",
-    status: "New",
-    date: "24 April, 2025",
-    poNumber: "P18473",
-    total: "731.78",
-    currency: "EUR",
-    location: "USA",
-  },
-]
+  { key: "1", orderDate: "24 April, 2025", orderId: "PC/RE/IJ915011/2506", poReference: "P18473", requestor: "Alice Smith", status: "Processing", orderTotal: "731.78", currency: "EUR", location: "UK Mainland" },
+  { key: "2", orderDate: "25 April, 2025", orderId: "PC/RE/IJ915011/2507", poReference: "P18474", requestor: "Bob Johnson", status: "Confirmed", orderTotal: "815.00", currency: "EUR", location: "Collection" },
+  { key: "3", orderDate: "26 April, 2025", orderId: "PC/RE/IJ915011/2508", poReference: "P18475", requestor: "Charlie Lee", status: "Completed", orderTotal: "920.50", currency: "EUR", location: "As Agreed" },
+  { key: "4", orderDate: "27 April, 2025", orderId: "PC/RE/IJ915011/2509", poReference: "P18476", requestor: "Diana King", status: "Cancelled", orderTotal: "650.00", currency: "EUR", location: "UK Mainland" },
+  { key: "5", orderDate: "28 April, 2025", orderId: "PC/RE/IJ915011/2510", poReference: "P18477", requestor: "Edward Brown", status: "Processing", orderTotal: "540.00", currency: "GBP", location: "Collection" },
+  { key: "6", orderDate: "29 April, 2025", orderId: "PC/RE/IJ915011/2511", poReference: "P18478", requestor: "Fiona White", status: "Confirmed", orderTotal: "810.20", currency: "EUR", location: "UK Mainland" },
+  { key: "7", orderDate: "30 April, 2025", orderId: "PC/RE/IJ915011/2512", poReference: "P18479", requestor: "George Miller", status: "Completed", orderTotal: "990.50", currency: "USD", location: "As Agreed" },
+  { key: "8", orderDate: "1 May, 2025", orderId: "PC/RE/IJ915011/2513", poReference: "P18480", requestor: "Hannah Scott", status: "Cancelled", orderTotal: "720.00", currency: "GBP", location: "Collection" },
+  { key: "9", orderDate: "2 May, 2025", orderId: "PC/RE/IJ915011/2514", poReference: "P18481", requestor: "Ian Clark", status: "Processing", orderTotal: "655.50", currency: "EUR", location: "UK Mainland" },
+  { key: "10", orderDate: "3 May, 2025", orderId: "PC/RE/IJ915011/2515", poReference: "P18482", requestor: "Julia Adams", status: "Confirmed", orderTotal: "840.00", currency: "USD", location: "As Agreed" },
+];
 
 export default function MyOrder() {
-  const [selectedPeriod, setSelectedPeriod] = useState<string | undefined>(undefined)
-  const [startDate, setStartDate] = useState(null)
-  const [endDate, setEndDate] = useState(null)
-  const [referencePo, setReferencePo] = useState<string | undefined>(undefined)
-  const [poNumber, setPoNumber] = useState<string | undefined>(undefined)
-  const router = useRouter()
+  const [poFilter, setPoFilter] = useState<string | undefined>(undefined);
+  const [requestorFilter, setRequestorFilter] = useState<string | undefined>(undefined);
+  const [searchOrderId, setSearchOrderId] = useState("");
+  const [searchOrderDate, setSearchOrderDate] = useState("");
+  const screens = useBreakpoint();
+  const router = useRouter();
+
+  const filteredData = data.filter(item => {
+    const poMatch = poFilter ? item.poReference === poFilter : true;
+    const requestorMatch = requestorFilter ? item.requestor === requestorFilter : true;
+    const orderIdMatch = item.orderId.toLowerCase().includes(searchOrderId.toLowerCase());
+    const orderDateMatch = item.orderDate.toLowerCase().includes(searchOrderDate.toLowerCase());
+    return poMatch && requestorMatch && orderIdMatch && orderDateMatch;
+  });
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case "New":
-        return "#3b82f6"
-      case "Processing":
-        return "#f59e0b"
-      case "Completed":
-        return "#10b981"
-      default:
-        return "#6b7280"
+      case "Processing": return "#f59e0b";
+      case "Confirmed": return "#3b82f6";
+      case "Completed": return "#10b981";
+      case "Cancelled": return "#ef4444";
+      default: return "#6b7280";
     }
-  }
+  };
 
   const getStatusBgColor = (status: string) => {
     switch (status) {
-      case "New":
-        return "#dbeafe"
-      case "Processing":
-        return "#fef3c7"
-      case "Completed":
-        return "#d1fae5"
-      default:
-        return "#f3f4f6"
+      case "Processing": return "#fef3c7";
+      case "Confirmed": return "#dbeafe";
+      case "Completed": return "#d1fae5";
+      case "Cancelled": return "#fee2e2";
+      default: return "#f3f4f6";
     }
-  }
+  };
 
   const columns: ColumnsType<DataType> = [
-    {
-      title: "#",
-      dataIndex: "number",
-      key: "number",
-      align: "center",
-      width: 60,
-    },
-    {
-      title: "Order ID",
-      dataIndex: "id",
-      key: "id",
-      render: (text, record) => (
-        <a
-          className="text-blue-600 hover:underline text-sm cursor-pointer"
-          onClick={() => router.push(`/orderDetails/${record.key}`)}
-        >
-          {text}
-        </a>
-      ),
-    },
-    {
-      title: "Your PO Reference",
-      dataIndex: "poNumber",
-      key: "poNumber",
-      render: (text) => <span className="text-sm">{text}</span>,
-    },
-    {
-      title: "Order Date",
-      dataIndex: "date",
-      key: "date",
-      render: (text) => <span className="text-sm">{text}</span>,
-    },
-    {
-      title: "Status",
-      dataIndex: "status",
-      key: "status",
-      render: (status) => (
-        <Tag
-          color={getStatusColor(status)}
-          style={{
-            backgroundColor: getStatusBgColor(status),
-            color: getStatusColor(status),
-            border: `1px solid ${getStatusColor(status)}20`,
-            borderRadius: "6px",
-            fontWeight: 500,
-            fontSize: "12px",
-            padding: "4px 12px",
-          }}
-        >
-          {status}
-        </Tag>
-      ),
-    },
-    {
-      title: "Total Amount",
-      dataIndex: "total",
-      key: "total",
-      align: "center",
-    },
-    {
-      title: "Currency",
-      dataIndex: "currency",
-      key: "currency",
-      align: "center",
-    },
-    {
-      title: "Location",
-      dataIndex: "location",
-      key: "location",
-      align: "center",
-    },
-    {
-      title: "Action",
-      key: "action",
-      align: "center",
-      render: (_: any, record: DataType) => (
-        <div className="flex justify-center gap-1">
-          <PrintOrderButton record={record} />
+    { title: "Order Date", dataIndex: "orderDate", key: "orderDate", render: text => <span className="text-[15px] text-black font-roboto">{text}</span> },
+    { title: "Order ID", dataIndex: "orderId", key: "orderId", render: (text, record) => (
+      <a className="text-[#00698C] text-[14px] font-roboto hover:underline cursor-pointer" onClick={() => router.push(`/orderDetails/${record.key}`)}>
+        {text}
+      </a>
+    )},
+    { title: "Your PO Reference", dataIndex: "poReference", key: "poReference", render: text => <span className="text-[15px] text-[#E96600] font-roboto">{text}</span> },
+    { title: "Requestor", dataIndex: "requestor", key: "requestor", render: text => <span className="text-[16px] text-gray-700 font-medium font-roboto">{text}</span> },
+    { title: "Order Status", dataIndex: "status", key: "status", render: status => (
+      <span className={`text-[15px] px-3 py-1 rounded-full font-roboto`} style={{ backgroundColor: getStatusBgColor(status), color: getStatusColor(status) }}>
+        {status}
+      </span>
+    )},
+    { title: "Order Total", dataIndex: "orderTotal", key: "orderTotal", render: text => <span className="text-[15px] text-black font-roboto">{text}</span> },
+    { title: "Currency", dataIndex: "currency", key: "currency", render: text => <span className="text-[15px] text-black font-roboto">{text}</span> },
+    { title: "Delivery Location", dataIndex: "location", key: "location", render: text => <span className="text-[15px] text-black font-roboto">{text}</span> },
+    { title: "Actions", key: "actions", render: (_, record) => (
+      <Space size={16}>
+        <Tooltip title="Download Order Confirmation">
           <DownloadOrderButton record={record} />
-          <Tooltip title="Details">
-            <Button
-              type="text"
-              icon={<FileTextOutlined />}
-              className="text-blue-500 hover:text-blue-700 p-1"
-              onClick={() => router.push(`/orderDetails/${record.key}`)}
-            />
-          </Tooltip>
-          <Tooltip title="Send Email">
-            <Button
-              type="text"
-              icon={<MailOutlined />}
-              className="text-red-500 hover:text-red-700 p-1"
-              onClick={() => window.location.href = "mailto:mme@gmail.com"}
-            />
-          </Tooltip>
-
-        </div>
-      ),
-    },
-  ]
+        </Tooltip>
+        <Tooltip title="View Order Details">
+          <FileTextOutlined className="text-blue-500 hover:text-blue-700 text-2xl cursor-pointer" onClick={() => router.push(`/orderDetails/${record.key}`)} />
+        </Tooltip>
+        <Tooltip title="Contact us regarding Order">
+          <MailOutlined className="text-red-500 hover:text-red-700 text-2xl cursor-pointer" onClick={() => window.location.href = "mailto:mme@gmail.com"} />
+        </Tooltip>
+        <Tooltip title="Reorder">
+          <SwapRightOutlined className="text-green-500 hover:text-green-700 text-2xl cursor-pointer" />
+        </Tooltip>
+      </Space>
+    )},
+  ];
 
   return (
-    <div className="min-h-screen p-6">
-      <h1 className="text-2xl font-bold mb-6 text-center text-gray-800 font-roboto">Orders</h1>
+    <div className="min-h-screen p-4">
+      {/* Header */}
+      <div className="text-center font-roboto p-8">
+        <h1 className="text-[32px] font-bold text-[#222934] mt-10 lg:mt-0">Order History</h1>
+        <p className="text-[16px] text-gray-800">
+          Track your orders here, view detailed information about past purchases and reorder items when needed
+        </p>
+      </div>
 
-      {/* Filter Section */}
-      <div className="bg-[#222934] max-w-5xl mx-auto p-6 rounded-xl shadow-lg mb-6">
-        <div className="flex flex-wrap gap-4 items-center mb-4">
-          <div className="flex items-center gap-2">
-            <CalendarOutlined className="text-white font-roboto" />
-            <Select
-              placeholder={<span style={{ color: "#222934" }}>Choose a Period</span>}
-              value={selectedPeriod}
-              onChange={setSelectedPeriod}
-              className="w-48"
-              style={{ width: 250 }}
-            >
-              <Option value="this-week">This Week</Option>
-              <Option value="this-month">This Month</Option>
-              <Option value="last-month">Last Month</Option>
-              <Option value="this-quarter">This Quarter</Option>
-              <Option value="this-year">This Year</Option>
+      {/* Search & Filter Section */}
+      <div className="bg-[#222934] max-w-7xl mx-auto rounded-lg p-6 mb-8">
+        <div className="flex flex-col md:flex-row items-center justify-center gap-4">
+          <div className="flex flex-col">
+            <label className="text-white mb-2 text-left">PO Reference</label>
+            <Select value={poFilter} onChange={setPoFilter} className="w-64" size="large" allowClear placeholder="All PO References">
+              {data.map(d => <Option key={d.key} value={d.poReference}>{d.poReference}</Option>)}
             </Select>
           </div>
 
-          <div className="flex items-center gap-2">
-            <CalendarOutlined className="text-white" />
-            <DatePicker placeholder="Start Date" value={startDate} onChange={setStartDate} style={{ width: 250 }} />
+          <div className="flex flex-col">
+            <label className="text-white mb-2 text-left">Requestor</label>
+            <Select value={requestorFilter} onChange={setRequestorFilter} className="w-64" size="large" allowClear placeholder="All Requestors">
+              {data.map(d => <Option key={d.key} value={d.requestor}>{d.requestor}</Option>)}
+            </Select>
           </div>
 
-          <div className="flex items-center gap-2">
-            <CalendarOutlined className="text-white" />
-            <DatePicker placeholder="End Date" value={endDate} onChange={setEndDate} style={{ width: 250 }} />
+          <div className="flex flex-col">
+            <label className="text-white mb-2 text-left">Order ID</label>
+            <Input placeholder="Search Order ID" value={searchOrderId} onChange={e => setSearchOrderId(e.target.value)} className="w-64" size="large" />
           </div>
 
-          <Button
-            icon={<FilterOutlined />}
-            shape="circle"
-            className="bg-yellow-400 border-yellow-400 text-black hover:bg-yellow-500 hover:border-yellow-500"
-            size="large"
-          />
-        </div>
-
-        {/* Second Filter Row */}
-        <div className="flex flex-wrap gap-4 pl-6 items-center">
-          <Select placeholder="Reference PO" value={referencePo} onChange={setReferencePo} style={{ width: 250 }}>
-            <Option value="P18473">P18473</Option>
-            <Option value="P18420">P18420</Option>
-          </Select>
-
-          <Select placeholder="PO number" value={poNumber} onChange={setPoNumber} style={{ width: 250 }}>
-            <Option value="2506">2506</Option>
-            <Option value="2507">2507</Option>
-          </Select>
+          <div className="flex flex-col">
+            <label className="text-white mb-2 text-left">Order Date</label>
+            <Input placeholder="Search Order Date" value={searchOrderDate} onChange={e => setSearchOrderDate(e.target.value)} className="w-64" size="large" />
+          </div>
         </div>
       </div>
 
-      {/* Table Section */}
-      {/* <h2 className="text-lg font-semibold mb-4 text-gray-800 font-roboto">Order History</h2> */}
-      <div style={{ overflowX: "auto" }} className='!max-w-[85vw]'>
+      {/* Table */}
+      <div style={{ overflowX: "auto" }} className="!max-w-[90vw] bg-white rounded-lg shadow-sm overflow-hidden font-roboto">
         <Table
           columns={columns}
-          dataSource={data}
-          pagination={false}
-          scroll={{ x: true }}
-          className="bg-white rounded-lg shadow-sm"
-          style={{
-            borderRadius: "8px",
-            overflow: "hidden",
-            minWidth: 900
-          }}
-          components={{
-            header: {
-              cell: (props: any) => (
-                <th
-                  {...props}
-                  style={{
-                    ...props.style,
-                    backgroundColor: "#222934",
-                    color: "white",
-                    fontWeight: 500,
-                    borderBottom: "1px solid #475569",
-                  }}
-                />
-              ),
-            },
-          }}
-        />
-      </div>
-
-      {/* Pagination */}
-      <div className="flex justify-center mt-6">
-        <Pagination
-          // current={1}
-          // total={50}
-          // pageSize={10}
-          showSizeChanger={false}
-          showQuickJumper={false}
-          className="custom-pagination"
+          dataSource={filteredData}
+          pagination={{ pageSize: 10 }}
+          scroll={{ x: screens.md ? 1200 : 800 }}
+          size="middle"
+          rowClassName={(record, index) => index % 2 === 0 ? "bg-white" : "bg-gray-50"}
+          className="custom-order-table"
         />
       </div>
 
       <style jsx global>{`
-        .custom-pagination .ant-pagination-item-active {
-          background-color: #334155;
-          border-color: #334155;
+        .custom-order-table .ant-table-thead > tr > th {
+          background-color: #222934 !important;
+          color: white !important;
+          font-weight: 500 !important;
+          font-size: 16px !important;
+          padding: 16px 12px !important;
+          border: none !important;
+          text-align: left !important;
+          font-family: "Roboto", sans-serif !important;
         }
-        .custom-pagination .ant-pagination-item-active a {
-          color: white;
+
+        .custom-order-table .ant-table-tbody > tr > td {
+          padding: 16px 12px !important;
+          font-size: 14px !important;
+          border-bottom: 1px solid #e2e8f0 !important;
+          vertical-align: middle !important;
+          background-color: white !important;
         }
-        .custom-pagination .ant-pagination-item:hover {
-          border-color: #334155;
+
+        .custom-order-table .ant-table-tbody > tr:nth-child(even) > td {
+          background-color: #f1f5f9 !important;
         }
-        .custom-pagination .ant-pagination-item:hover a {
-          color: #334155;
+
+        .custom-order-table .ant-table-tbody > tr:hover > td {
+          background-color: #e2e8f0 !important;
+        }
+
+        .ant-select-selector {
+          background-color: white !important;
+          border: 1px solid #d1d5db !important;
+        }
+
+        .ant-input {
+          background-color: white !important;
         }
       `}</style>
     </div>
-  )
+  );
 }

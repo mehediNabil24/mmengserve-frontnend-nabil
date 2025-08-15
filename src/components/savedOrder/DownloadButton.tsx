@@ -1,6 +1,6 @@
 "use client"
 
-import { Button } from "antd"
+import { Button, Tooltip } from "antd"
 import { DownloadOutlined } from "@ant-design/icons"
 import type { DataType } from "./SavedOrder"
 
@@ -10,7 +10,6 @@ interface DownloadButtonProps {
 
 export default function DownloadButton({ record }: DownloadButtonProps) {
   const handleDownload = () => {
-    // Create the file content
     const content = `Quote Details\n\n` +
       `Our Quote Reference: ${record.ourQuoteReference}\n` +
       `Customer Reference: ${record.customerReference}\n` +
@@ -20,7 +19,6 @@ export default function DownloadButton({ record }: DownloadButtonProps) {
       `Date: ${record.date}\n` +
       `Status: ${record.status}`
 
-    // Create blob and download
     const blob = new Blob([content], { type: 'text/plain' })
     const url = URL.createObjectURL(blob)
     const a = document.createElement('a')
@@ -33,12 +31,13 @@ export default function DownloadButton({ record }: DownloadButtonProps) {
   }
 
   return (
-    <Button
-      type="link"
-      icon={<DownloadOutlined />}
-      size="small"
-      className="text-gray-500 p-0 h-auto min-w-0 hover:text-gray-600 font-roboto"
-      onClick={handleDownload}
-    />
+    <Tooltip title="Download Quotation">
+      <Button
+        type="link"
+        icon={<DownloadOutlined style={{ fontSize: 20 }} />}
+        className="text-gray-500 p-0 h-auto min-w-0 hover:text-gray-600 font-roboto"
+        onClick={handleDownload}
+      />
+    </Tooltip>
   )
 }

@@ -10,7 +10,7 @@ import {
 } from "@ant-design/icons";
 import { SiWhatsapp } from "react-icons/si";
 import Image from "next/image";
-import logo from "@/assets/logo/MM Engineering Services logo EDIT.png";
+import logo from "@/assets/logo/Rectangle 57.png";
 import union from "@/assets/logo/Union.png"
 import Container from "../Container";
 
@@ -24,7 +24,7 @@ const navLinks = [
   { name: "Product Catalogue", href: "/" },
   { name: "Saved Quotes", href: "/saveOrder" },
   { name: "Order History", href: "/myOrder" },
-  { name: "Contact Us", href: "/contactUs" },
+  // { name: "Contact Us", href: "/contactUs" },
 
   // { name: "My Profile", href: "/myProfile" },
 ];
@@ -64,8 +64,8 @@ const [cartCount, setCartCount] = useState(0);
                   <Image
                     src={logo}
                     alt="MM Logo"
-                    width={250}
-                    height={250}
+                    width={300}
+                    height={300}
                     className="object-contain align-middle"
                   />
                 </Link>
@@ -114,34 +114,46 @@ const [cartCount, setCartCount] = useState(0);
             {/* MMCONNECT branding and navigation */}
             
               <div className="flex items-center space-x-3">
-                <Text className="text-white text-xl font-bold tracking-wide font-roboto">
+                <Text className="text-white text-[28px] font-bold tracking-wide font-roboto">
                   MMCONNECT
                 </Text>
                 <Image
                   className="w-6 h-6"
                   src={union}
                   alt="MM Logo"></Image>
-                <span className="text-[#F8F8F8] text-xl   py-1 rounded font-bold">
+                <span className="text-[#F8F8F8] text-xl   py-1 rounded ">
                   B2B
                 </span>
               </div>
 
               {/* Navigation links */}
-    <div className="flex items-center space-x-8">
+<div className="flex items-center space-x-8">
   {navLinks.map((link) => {
     const isActive = pathname === link.href;
     return (
       <Link
         key={link.name}
         href={link.href}
-        className={`text-white text-[19px] font-roboto transition-colors hover:font-bold ${isActive ? "font-bold underline" : ""
-          }`}
+        className={`
+          relative text-white text-[19px] font-roboto font-semibold
+          ${isActive ? "text-white" : "opacity-80 hover:opacity-100"}
+        `}
       >
         {link.name}
+
+        {/* Underline for hover & active */}
+        <span
+          className={`
+            absolute left-0 bottom-[0px] h-[2px] w-full bg-white
+            ${isActive ? "block" : "hidden group-hover:block"}
+          `}
+        />
       </Link>
     );
   })}
 </div>
+
+
 
             
 

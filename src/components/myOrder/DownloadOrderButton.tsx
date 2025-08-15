@@ -12,19 +12,20 @@ export default function DownloadOrderButton({ record }: DownloadOrderButtonProps
   const handleDownload = () => {
     // Create the file content
     const content = `Order Details\n\n` +
-      `Order ID: ${record.id}\n` +
-      `PO Reference: ${record.poNumber}\n` +
-      `Date: ${record.date}\n` +
+      `Order ID: ${record.orderId}\n` +
+      `PO Reference: ${record.poReference}\n` +
+      `Order Date: ${record.orderDate}\n` +
+      `Requestor: ${record.requestor}\n` +
       `Status: ${record.status}\n` +
-      `Total: ${record.total} ${record.currency}\n` +
-      `Location: ${record.location}`
+      `Order Total: ${record.orderTotal} ${record.currency}\n` +
+      `Delivery Location: ${record.location}`
 
     // Create blob and download
     const blob = new Blob([content], { type: 'text/plain' })
     const url = URL.createObjectURL(blob)
     const a = document.createElement('a')
     a.href = url
-    a.download = `order_${record.id}.txt`
+    a.download = `order_${record.orderId}.txt`
     document.body.appendChild(a)
     a.click()
     document.body.removeChild(a)
@@ -32,7 +33,7 @@ export default function DownloadOrderButton({ record }: DownloadOrderButtonProps
   }
 
   return (
-    <Tooltip title="Download">
+    <Tooltip title="Download Order Confirmation">
       <Button
         type="text"
         icon={<FilePdfOutlined />}

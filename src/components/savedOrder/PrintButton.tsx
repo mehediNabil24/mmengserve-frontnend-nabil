@@ -1,6 +1,6 @@
 "use client"
 
-import { Button } from "antd"
+import { Button, Tooltip } from "antd"
 import { PrinterOutlined } from "@ant-design/icons"
 import type { DataType } from "./SavedOrder"
 
@@ -57,12 +57,13 @@ export default function PrintButton({ record }: PrintButtonProps) {
   }
 
   return (
-    <Button
-      type="link"
-      icon={<PrinterOutlined />}
-      size="small"
-      className="text-gray-500 p-0 h-auto min-w-0 hover:text-gray-600 font-roboto"
-      onClick={handlePrint}
-    />
+    <Tooltip title="Print Quotation">
+      <Button
+        type="link"
+        icon={<PrinterOutlined style={{ fontSize: 20 }} />}
+        className="text-gray-500 p-0 h-auto min-w-0 hover:text-gray-600 font-roboto"
+        onClick={handlePrint}
+      />
+    </Tooltip>
   )
 }
