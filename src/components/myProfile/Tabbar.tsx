@@ -14,7 +14,7 @@ interface TabBarProps {
 export default function TabBar({ tabs, activeTab, onTabChange }: TabBarProps) {
   return (
     <div>
-    <h1 className="font-roboto font-semibold text-[32px] mt-[44px] underline underline-offset-4  ">Manage Account</h1>
+    <h1 className="font-roboto font-semibold text-[32px] mt-[32px] underline underline-offset-4  ">Manage Account</h1>
     <div className="flex flex-wrap gap-2 mt-4 md:mt-10  mb-8">
       
       
